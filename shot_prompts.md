@@ -15,3 +15,9 @@
 | c8_cover_lens | 4s | 렌즈를 손으로 덮기 (루프) |
 
 BGM: ElevenLabs Music v2.5 instrumental ~105 BPM → `assets/audio/bgm.mp3`. 교체하려면 같은 이름으로 덮어쓰고 `python3 scripts/render.py`.
+
+## v2 — 피부 실사화 (노션 「보통의 하루」 제작 레시피 적용)
+공통 STYLE: `Photorealistic Korean drama, real-life documentary feel, shot on a phone, soft overcast window daylight, flat low contrast, slightly desaturated cool tones, soft film grain, matte natural skin with visible pores and imperfections, no glossy, oily or plastic-looking skin, no beauty filter, real-time speed, no slow motion`
+- 화장 후 기준 이미지 재생성: `assets/gen/ref_done_v2.png` (얇게 얹힌 화장, 모공·불균일한 톤 유지)
+- 다시 만든 클립(720p 직접 생성, 드래프트 확정 안 씀): c1·c2·c3·c4·c6·c8 → `*_v2.mp4`. c5(가디건 전환)·c7(전신)은 v1 클립 유지.
+- c1·c8은 1차에서 머리가 묶여 나와서 "머리 내림, 가르마, 묶음·클립 없음"을 명시해 재생성.
