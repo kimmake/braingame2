@@ -5,7 +5,7 @@
  "fps": 30,
  "duration": 36,
  "title": {
-  "text": "10분 뒤에 나가야 함",
+  "text": "10분 안에 나갈 준비하기",
   "start": 0.2,
   "end": 2.4
  },
@@ -210,7 +210,7 @@
  "captions_note": "단계 자막. cuts=[시작컷,끝컷] 인덱스(0부터, 포함). 문구는 자유롭게 수정. 특수문자(: , ' %)는 피할 것",
  "captions_style": {
   "fontsize": 54,
-  "y": 1330,
+  "y": 1480,
   "box_alpha": 0.28,
   "mode": "line"
  },

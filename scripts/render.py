@@ -5,7 +5,8 @@ BGM: assets/audio/bgm.mp3 가 있으면 -16dB로 믹스, 없으면 클립 현장
 import json, os, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 T = json.load(open("timeline.json")); T["output"] = os.environ.get("OUT", T["output"]); W, H, FPS = T["width"], T["height"], T["fps"]
-FONT = os.environ.get("FONT", "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc")
+FONT = os.environ.get("FONT", "assets/fonts/GowunDodum-Regular.ttf")   # 단계 자막 (둥근 본문체)
+FONT_TITLE = os.environ.get("FONT_TITLE", "assets/fonts/Jua-Regular.ttf")  # 오프닝 (둥글고 굵은 주아체)
 miss = [s["file"] for s in T["sources"].values() if not os.path.exists(s["file"])]
 if miss: sys.exit("missing clips:\n  " + "\n  ".join(miss))
 os.makedirs("output", exist_ok=True); os.makedirs("build", exist_ok=True)
@@ -47,8 +48,8 @@ if os.environ.get("CAPTIONS","1") != "0":
     open(T["output"].replace(".mp4",".srt"),"w").write("\n".join(srt))
 t0,t1=t['start'],t['end']; en0=f"enable='between(t,{t0},{t1})'"
 # 오프닝: 굵은 외곽선 팝 스타일(레퍼런스 1,2) + 0.25초 팝인
-fs0=f"'if(lt(t-{t0},0.25),60+(t-{t0})*160,100)'"
-dt = (f"drawtext=fontfile={FONT}:text='{t['text']}':fontsize={fs0}:fontcolor=white:x=(w-text_w)/2:y=300:"
+fs0=f"'if(lt(t-{t0},0.25),56+(t-{t0})*160,96)'"
+dt = (f"drawtext=fontfile={FONT_TITLE}:text='{t['text']}':fontsize={fs0}:fontcolor=white:x=(w-text_w)/2:y=300:"
       f"borderw=11:bordercolor=0xF0508C:shadowcolor=black@0.4:shadowx=4:shadowy=5:{en0}")
 if caps: dt = dt + "," + ",".join(caps)
 cmd = ["ffmpeg","-y","-v","error","-i","build/joined.mp4"]
