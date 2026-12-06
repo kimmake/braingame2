@@ -40,18 +40,16 @@ if os.environ.get("CAPTIONS","1") != "0":
             caps.append(base+f"fontsize={fs+16}:fontcolor=white:borderw=9:bordercolor=0xF06A9B:shadowcolor=black@0.35:shadowx=3:shadowy=4:{en}")
         elif mode=="line": # 핀터레스트 3: 얇은 하단 라인 + 반투명 박스
             caps.append(base+f"fontsize={fs}:fontcolor=white:box=1:boxcolor=white@0.22:boxborderw=14:{en}")
-            caps.append(f"drawbox=x=(iw*0.2):y={cy+fs+30}:w=iw*0.6:h=2:color=white@0.9:t=fill:{en}")
         else:
             caps.append(base+f"fontsize={fs}:fontcolor=white:box=1:boxcolor=black@{ba}:boxborderw=16:shadowcolor=black@0.4:shadowx=1:shadowy=1:{en}")
         f=lambda x:"%02d:%02d:%02d,%03d"%(int(x//3600),int(x//60%60),int(x%60),int(x%1*1000))
         srt.append(f"{i+1}\n{f(s0)} --> {f(s1)}\n{c['text']}\n")
     open(T["output"].replace(".mp4",".srt"),"w").write("\n".join(srt))
 t0,t1=t['start'],t['end']; en0=f"enable='between(t,{t0},{t1})'"
-# 오프닝: 큰 글씨 + 0.25초 팝인 + 반투명 박스 + 하단 라인 (레퍼런스 3 톤, 임팩트 강화)
-fs0=f"'if(lt(t-{t0},0.25),60+(t-{t0})*140,96)'"
+# 오프닝: 굵은 외곽선 팝 스타일(레퍼런스 1,2) + 0.25초 팝인
+fs0=f"'if(lt(t-{t0},0.25),60+(t-{t0})*160,100)'"
 dt = (f"drawtext=fontfile={FONT}:text='{t['text']}':fontsize={fs0}:fontcolor=white:x=(w-text_w)/2:y=300:"
-      f"box=1:boxcolor=black@0.38:boxborderw=26:borderw=2:bordercolor=black@0.5:{en0},"
-      f"drawbox=x=iw*0.14:y=300+96+54:w=iw*0.72:h=4:color=white@0.95:t=fill:{en0}")
+      f"borderw=11:bordercolor=0xF0508C:shadowcolor=black@0.4:shadowx=4:shadowy=5:{en0}")
 if caps: dt = dt + "," + ",".join(caps)
 cmd = ["ffmpeg","-y","-v","error","-i","build/joined.mp4"]
 bgm = T.get("bgm")
