@@ -6,8 +6,8 @@
  "duration": 36,
  "title": {
   "text": "10분 뒤에 나가야 함",
-  "start": 0.3,
-  "end": 2.0
+  "start": 0.2,
+  "end": 2.4
  },
  "bgm": "assets/audio/bgm.mp3",
  "bgm_note": "100-110 BPM vocal-free indie pop. 없으면 클립 현장음만 사용. 파일을 넣으면 자동 믹스",
@@ -209,9 +209,10 @@
  "sfx_note": "클립 내장 현장음 사용. 딸깍/옷 스치는 소리를 추가하려면 assets/audio/sfx_*.wav 를 두고 render 스크립트의 SFX 섹션에 시간 지정",
  "captions_note": "단계 자막. cuts=[시작컷,끝컷] 인덱스(0부터, 포함). 문구는 자유롭게 수정. 특수문자(: , ' %)는 피할 것",
  "captions_style": {
-  "fontsize": 46,
+  "fontsize": 54,
   "y": 1330,
-  "box_alpha": 0.28
+  "box_alpha": 0.28,
+  "mode": "line"
  },
  "captions": [
   {

@@ -46,8 +46,12 @@ if os.environ.get("CAPTIONS","1") != "0":
         f=lambda x:"%02d:%02d:%02d,%03d"%(int(x//3600),int(x//60%60),int(x%60),int(x%1*1000))
         srt.append(f"{i+1}\n{f(s0)} --> {f(s1)}\n{c['text']}\n")
     open(T["output"].replace(".mp4",".srt"),"w").write("\n".join(srt))
-dt = (f"drawtext=fontfile={FONT}:text='{t['text']}':fontsize=44:fontcolor=white:x=(w-text_w)/2:y=170:"
-      f"shadowcolor=black@0.35:shadowx=1:shadowy=1:enable='between(t,{t['start']},{t['end']})'")
+t0,t1=t['start'],t['end']; en0=f"enable='between(t,{t0},{t1})'"
+# 오프닝: 큰 글씨 + 0.25초 팝인 + 반투명 박스 + 하단 라인 (레퍼런스 3 톤, 임팩트 강화)
+fs0=f"'if(lt(t-{t0},0.25),60+(t-{t0})*140,96)'"
+dt = (f"drawtext=fontfile={FONT}:text='{t['text']}':fontsize={fs0}:fontcolor=white:x=(w-text_w)/2:y=300:"
+      f"box=1:boxcolor=black@0.38:boxborderw=26:borderw=2:bordercolor=black@0.5:{en0},"
+      f"drawbox=x=iw*0.14:y=300+96+54:w=iw*0.72:h=4:color=white@0.95:t=fill:{en0}")
 if caps: dt = dt + "," + ",".join(caps)
 cmd = ["ffmpeg","-y","-v","error","-i","build/joined.mp4"]
 bgm = T.get("bgm")
