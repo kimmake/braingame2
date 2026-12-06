@@ -46,11 +46,20 @@ if os.environ.get("CAPTIONS","1") != "0":
         f=lambda x:"%02d:%02d:%02d,%03d"%(int(x//3600),int(x//60%60),int(x%60),int(x%1*1000))
         srt.append(f"{i+1}\n{f(s0)} --> {f(s1)}\n{c['text']}\n")
     open(T["output"].replace(".mp4",".srt"),"w").write("\n".join(srt))
-t0,t1=t['start'],t['end']; en0=f"enable='between(t,{t0},{t1})'"
-# 오프닝: 굵은 외곽선 팝 스타일(레퍼런스 1,2) + 0.25초 팝인
-fs0=f"'if(lt(t-{t0},0.25),56+(t-{t0})*160,96)'"
-dt = (f"drawtext=fontfile={FONT_TITLE}:text='{t['text']}':fontsize={fs0}:fontcolor=white:x=(w-text_w)/2:y=300:"
-      f"borderw=11:bordercolor=0xF0508C:shadowcolor=black@0.4:shadowx=4:shadowy=5:{en0}")
+t0,t1=t['start'],t['end']
+# 오프닝: 글자별로 위에서 떨어져 통통 튀는 스티커 스타일 (이중 외곽선: 진한 바깥선 + 분홍선 + 흰 글자)
+from PIL import ImageFont
+TFS=104; _f=ImageFont.truetype(FONT_TITLE,TFS)
+_tw=_f.getlength(t['text']); x=(W-_tw)/2; parts=[]; layers=([],[])
+for i,ch in enumerate(t['text']):
+    cx=x+_f.getlength(t['text'][:i]); x_i=f"{cx:.1f}"
+    if ch!=" ":
+        ti=t0+i*0.06; tt=f"(t-{ti:.2f})"
+        y=f"'300-abs(sin({tt}*8))*exp(-{tt}*3.2)*230-6*abs(sin(t*6+{i*0.5:.1f}))'"
+        en=f"enable='between(t,{ti:.2f},{t1})'"
+        for li,(bw,bc,fc) in enumerate(((17,"0x3A2030","0x3A2030"),(8,"0xFF5C9A","white"))):
+            layers[li].append(f"drawtext=fontfile={FONT_TITLE}:text='{ch}':fontsize={TFS}:fontcolor={fc}:borderw={bw}:bordercolor={bc}:x={x_i}:y={y}:{en}")
+dt = ",".join(layers[0]+layers[1])  # 바깥선 전부 먼저, 그 위에 분홍선+흰 글자
 if caps: dt = dt + "," + ",".join(caps)
 cmd = ["ffmpeg","-y","-v","error","-i","build/joined.mp4"]
 bgm = T.get("bgm")
