@@ -20,4 +20,5 @@ BGM: ElevenLabs Music v2.5 instrumental ~105 BPM → `assets/audio/bgm.mp3`. 교
 공통 STYLE: `Photorealistic Korean drama, real-life documentary feel, shot on a phone, soft overcast window daylight, flat low contrast, slightly desaturated cool tones, soft film grain, matte natural skin with visible pores and imperfections, no glossy, oily or plastic-looking skin, no beauty filter, real-time speed, no slow motion`
 - 화장 후 기준 이미지 재생성: `assets/gen/ref_done_v2.png` (얇게 얹힌 화장, 모공·불균일한 톤 유지)
 - 다시 만든 클립(720p 직접 생성, 드래프트 확정 안 씀): c1·c2·c3·c4·c6·c8 → `*_v2.mp4`. c5(가디건 전환)·c7(전신)은 v1 클립 유지.
+- v3 화장 확장(총 36초 유지): c9 컨실러, c10 아이섀도(팔레트+브러시), c11 뷰러→마스카라 추가. 순서: 선크림·쿠션 → 컨실러 → 아이섀도 → 뷰러·마스카라 → 블러셔 → 립 → 집게핀 풀기. 도입부·착장 구간을 줄여 화장에 약 20초 배분.
 - c1·c8은 1차에서 머리가 묶여 나와서 "머리 내림, 가르마, 묶음·클립 없음"을 명시해 재생성.
