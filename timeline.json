@@ -1,0 +1,181 @@
+{
+ "output": "output/grwm_36s.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 36,
+ "title": {
+  "text": "10분 뒤에 나가야 함",
+  "start": 0.3,
+  "end": 2.0
+ },
+ "bgm": "assets/audio/bgm.mp3",
+ "bgm_note": "100-110 BPM vocal-free indie pop. 없으면 클립 현장음만 사용. 파일을 넣으면 자동 믹스",
+ "sources": {
+  "c1_final_look": {
+   "file": "assets/clips/c1_final_look.mp4",
+   "len": 4,
+   "job": "1ecfda23-3204-4fc0-a0e7-075cd962dcf7"
+  },
+  "c2_clip_bangs": {
+   "file": "assets/clips/c2_clip_bangs.mp4",
+   "len": 6,
+   "job": "84bae581-c3ff-4eae-8de2-049a1be81c17"
+  },
+  "c3_base": {
+   "file": "assets/clips/c3_base.mp4",
+   "len": 6,
+   "job": "0ba5cf5f-877f-4699-be47-fa02f4bb1b31"
+  },
+  "c4_blush_lip": {
+   "file": "assets/clips/c4_blush_lip.mp4",
+   "len": 8,
+   "job": "bbf105cc-4b53-4190-857d-6da44b124aa2"
+  },
+  "c5_cardigan_lift": {
+   "file": "assets/clips/c5_cardigan_lift.mp4",
+   "len": 4,
+   "job": "9a16e640-58b4-4a50-8a94-e93930c037cd"
+  },
+  "c6_cardigan_on": {
+   "file": "assets/clips/c6_cardigan_on.mp4",
+   "len": 5,
+   "job": "aac6700c-d3d5-4a3d-b337-a1d915fdc0fc"
+  },
+  "c7_full_body": {
+   "file": "assets/clips/c7_full_body.mp4",
+   "len": 7,
+   "job": "ecbf4076-5af4-4f1e-82b9-aa32e577434a"
+  },
+  "c8_cover_lens": {
+   "file": "assets/clips/c8_cover_lens.mp4",
+   "len": 4,
+   "job": "3e9fc94d-d99a-4be1-9a5e-fde90759404d"
+  }
+ },
+ "cuts": [
+  {
+   "src": "c1_final_look",
+   "ss": 0.4,
+   "d": 2.0,
+   "note": "00-02 완성 착장 훅 + 자막"
+  },
+  {
+   "src": "c2_clip_bangs",
+   "ss": 0.3,
+   "d": 4.0,
+   "note": "02-06 회색티 집게핀, 카메라→거울"
+  },
+  {
+   "src": "c3_base",
+   "ss": 0.0,
+   "d": 2.5,
+   "note": "06-08.5 선크림"
+  },
+  {
+   "src": "c3_base",
+   "ss": 2.6,
+   "d": 2.0,
+   "note": "08.5-10.5 볼에 닿는 손"
+  },
+  {
+   "src": "c3_base",
+   "ss": 4.4,
+   "d": 1.5,
+   "note": "10.5-12 가볍게 두드리기"
+  },
+  {
+   "src": "c4_blush_lip",
+   "ss": 0,
+   "d": 1.6,
+   "note": "블러셔"
+  },
+  {
+   "src": "c4_blush_lip",
+   "ss": 1.6,
+   "d": 1.8,
+   "note": "립 바르기"
+  },
+  {
+   "src": "c4_blush_lip",
+   "ss": 3.4,
+   "d": 1.6,
+   "note": "립 뚜껑 딸깍 -> 컷"
+  },
+  {
+   "src": "c4_blush_lip",
+   "ss": 5.0,
+   "d": 1.7,
+   "note": "집게핀 풀기"
+  },
+  {
+   "src": "c4_blush_lip",
+   "ss": 6.7,
+   "d": 1.3,
+   "note": "머리 내리기"
+  },
+  {
+   "src": "c5_cardigan_lift",
+   "ss": 0.8,
+   "d": 3.0,
+   "note": "20-23 가디건으로 화면 가림"
+  },
+  {
+   "src": "c6_cardigan_on",
+   "ss": 0.2,
+   "d": 4.0,
+   "note": "23-27 가디건 입고 소매 정리, 가방 (하단 치마 노출 방지 상체 크롭)",
+   "crop": [
+    0.125,
+    0.0,
+    0.75
+   ]
+  },
+  {
+   "src": "c6_cardigan_on",
+   "ss": 0.3,
+   "d": 1.0,
+   "crop": [
+    0.45,
+    0.0,
+    0.55
+   ],
+   "note": "27-28 머리 디테일(줌)"
+  },
+  {
+   "src": "c6_cardigan_on",
+   "ss": 1.6,
+   "d": 1.0,
+   "crop": [
+    0.5,
+    0.38,
+    0.5
+   ],
+   "note": "28-29 단추 디테일(줌)"
+  },
+  {
+   "src": "c6_cardigan_on",
+   "ss": 3.6,
+   "d": 1.0,
+   "crop": [
+    0.0,
+    0.3,
+    0.55
+   ],
+   "note": "29-30 가방 디테일(줌)"
+  },
+  {
+   "src": "c7_full_body",
+   "ss": 1.0,
+   "d": 3.0,
+   "note": "30-33 전신 착장, 옷매무새"
+  },
+  {
+   "src": "c8_cover_lens",
+   "ss": 0.9,
+   "d": 3.0,
+   "note": "33-36 폰 집어 렌즈 가리기 -> 루프"
+  }
+ ],
+ "sfx_note": "클립 내장 현장음 사용. 딸깍/옷 스치는 소리를 추가하려면 assets/audio/sfx_*.wav 를 두고 render 스크립트의 SFX 섹션에 시간 지정"
+}
