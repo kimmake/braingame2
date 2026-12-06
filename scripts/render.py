@@ -33,8 +33,16 @@ if os.environ.get("CAPTIONS","1") != "0":
     srt=[]
     for i,c in enumerate(T.get("captions",[])):
         a,b=c["cuts"]; s0,s1=starts[a]+0.1,starts[b+1]-0.1
-        caps.append(f"drawtext=fontfile={FONT}:text='{c['text']}':fontsize={fs}:fontcolor=white:x=(w-text_w)/2:y={cy}:"
-                    f"box=1:boxcolor=black@{ba}:boxborderw=16:shadowcolor=black@0.4:shadowx=1:shadowy=1:enable='between(t,{s0:.2f},{s1:.2f})'")
+        mode=os.environ.get("STYLE", st.get("mode","box"))
+        en=f"enable='between(t,{s0:.2f},{s1:.2f})'"
+        base=f"drawtext=fontfile={FONT}:text='{c['text']}':x=(w-text_w)/2:y={cy}:"
+        if mode=="pop":   # 핀터레스트 1: 굵은 외곽선 + 컬러 포인트
+            caps.append(base+f"fontsize={fs+16}:fontcolor=white:borderw=9:bordercolor=0xF06A9B:shadowcolor=black@0.35:shadowx=3:shadowy=4:{en}")
+        elif mode=="line": # 핀터레스트 3: 얇은 하단 라인 + 반투명 박스
+            caps.append(base+f"fontsize={fs}:fontcolor=white:box=1:boxcolor=white@0.22:boxborderw=14:{en}")
+            caps.append(f"drawbox=x=(iw*0.2):y={cy+fs+30}:w=iw*0.6:h=2:color=white@0.9:t=fill:{en}")
+        else:
+            caps.append(base+f"fontsize={fs}:fontcolor=white:box=1:boxcolor=black@{ba}:boxborderw=16:shadowcolor=black@0.4:shadowx=1:shadowy=1:{en}")
         f=lambda x:"%02d:%02d:%02d,%03d"%(int(x//3600),int(x//60%60),int(x%60),int(x%1*1000))
         srt.append(f"{i+1}\n{f(s0)} --> {f(s1)}\n{c['text']}\n")
     open(T["output"].replace(".mp4",".srt"),"w").write("\n".join(srt))
